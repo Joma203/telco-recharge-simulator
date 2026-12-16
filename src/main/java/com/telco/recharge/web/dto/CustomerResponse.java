@@ -2,8 +2,10 @@ package com.telco.recharge.web.dto;
 
 import com.telco.recharge.domain.Customer;
 import com.telco.recharge.domain.CustomerProfile;
+import com.telco.recharge.domain.LineBalance;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.Instant;
 import java.util.List;
 
@@ -40,8 +42,7 @@ public record CustomerResponse(
                         view.line().lineStatus().name(),
                         view.line().primary(),
                         view.line().activatedAt(),
-                        new BalanceDto(view.balance().balanceUsd(), view.balance().dataMb(),
-                                view.balance().updatedAt())))
+                        toBalanceDto(view.balance())))
                 .toList();
         return new CustomerResponse(
                 customer.id(),
@@ -51,5 +52,15 @@ public record CustomerResponse(
                 customer.status().name(),
                 customer.createdAt(),
                 lineDtos);
+    }
+
+    private static BalanceDto toBalanceDto(LineBalance balance) {
+        if (balance == null) {
+            return null;
+        }
+        BigDecimal normalizedUsd = balance.balanceUsd() == null
+                ? BigDecimal.ZERO.setScale(2, RoundingMode.HALF_UP)
+                : balance.balanceUsd().setScale(2, RoundingMode.HALF_UP);
+        return new BalanceDto(normalizedUsd, balance.dataMb(), balance.updatedAt());
     }
 }

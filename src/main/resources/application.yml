@@ -1,6 +1,18 @@
 spring:
   application:
     name: telco-recharge-simulator
+  datasource:
+    url: jdbc:sqlite:${telco.database.path}
+    driver-class-name: org.sqlite.JDBC
+    hikari:
+      maximum-pool-size: ${telco.database.pool-size}
+      minimum-idle: 1
+      connection-timeout: 10000
+      connection-init-sql: |
+        PRAGMA journal_mode = WAL;
+        PRAGMA busy_timeout = 5000;
+        PRAGMA synchronous = NORMAL;
+        PRAGMA foreign_keys = ON;
   sql:
     init:
       mode: always

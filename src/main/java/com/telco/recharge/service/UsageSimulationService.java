@@ -12,18 +12,22 @@ import com.telco.recharge.repository.RateTariffRepository;
 import com.telco.recharge.repository.UsageTransactionRepository;
 import com.telco.recharge.support.Timestamps;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.Instant;
 
 /**
  * Simulates network usage against a line: minutes, SMS or megabytes.
  *
  * <p>Navigation is consumed from the data package first; whatever does not fit is billed per
- * megabyte against the USD balance. A simulation that cannot be paid is rejected.</p>
+ * megabyte against the USD balance. A simulation that cannot be paid is rejected and recorded.</p>
  */
 @Service
 public class UsageSimulationService {
+
+    private static final int MONEY_SCALE = 2;
 
     private final PhoneLineRepository lines;
     private final LineBalanceRepository balances;
@@ -43,7 +47,12 @@ public class UsageSimulationService {
         this.calculator = calculator;
     }
 
+    @Transactional
     public UsageSimulationResult simulate(String msisdn, TransactionType transactionType, BigDecimal quantity) {
+        if (quantity == null || quantity.compareTo(BigDecimal.ZERO) <= 0) {
+            throw new IllegalArgumentException("quantity must be greater than 0");
+        }
+
         PhoneLine line = lines.findByMsisdn(msisdn)
                 .orElseThrow(() -> new LineNotFoundException(msisdn));
         LineBalance balance = balances.findByPhoneLineId(line.id())
@@ -53,51 +62,99 @@ public class UsageSimulationService {
             throw new IllegalStateException("No tariff configured for " + transactionType);
         }
 
-        BigDecimal newBalanceUsd = balance.balanceUsd();
-        long newDataMb = balance.dataMb();
-        BigDecimal chargedUsd = BigDecimal.ZERO;
+        BigDecimal currentBalanceUsd = normalizeMoney(balance.balanceUsd());
+        long currentDataMb = balance.dataMb();
+
+        BigDecimal newBalanceUsd = currentBalanceUsd;
+        long newDataMb = currentDataMb;
+        BigDecimal chargedUsd = BigDecimal.ZERO.setScale(MONEY_SCALE, RoundingMode.HALF_UP);
         BigDecimal dataMbConsumed = BigDecimal.ZERO;
 
         switch (transactionType) {
             case CALL_MIN, SMS -> {
-                BigDecimal charge = calculator.charge(tariff, quantity);
-                if (charge.compareTo(balance.balanceUsd()) > 0) {
-                    return rejected(line, transactionType, quantity, balance);
+                BigDecimal charge = normalizeMoney(calculator.charge(tariff, quantity));
+                if (charge.compareTo(currentBalanceUsd) > 0) {
+                    return rejected(line, transactionType, quantity, currentBalanceUsd, currentDataMb);
                 }
                 chargedUsd = charge;
-                newBalanceUsd = balance.balanceUsd().subtract(charge);
+                newBalanceUsd = normalizeMoney(currentBalanceUsd.subtract(charge));
             }
             case NAVIGATION_MB -> {
                 long requestedMb = quantity.longValue();
-                long fromPackage = Math.min(balance.dataMb(), requestedMb);
+                long fromPackage = Math.min(currentDataMb, requestedMb);
                 long excessMb = requestedMb - fromPackage;
-                BigDecimal charge = calculator.charge(tariff, BigDecimal.valueOf(excessMb));
-                if (charge.compareTo(balance.balanceUsd()) > 0) {
-                    return rejected(line, transactionType, quantity, balance);
+                BigDecimal charge = excessMb > 0
+                        ? normalizeMoney(calculator.charge(tariff, BigDecimal.valueOf(excessMb)))
+                        : BigDecimal.ZERO.setScale(MONEY_SCALE, RoundingMode.HALF_UP);
+                if (charge.compareTo(currentBalanceUsd) > 0) {
+                    return rejected(line, transactionType, quantity, currentBalanceUsd, currentDataMb);
                 }
                 chargedUsd = charge;
                 dataMbConsumed = BigDecimal.valueOf(requestedMb);
-                newDataMb = balance.dataMb() - fromPackage;
-                newBalanceUsd = balance.balanceUsd().subtract(charge);
+                newDataMb = currentDataMb - fromPackage;
+                newBalanceUsd = normalizeMoney(currentBalanceUsd.subtract(charge));
             }
         }
 
         balances.updateBalance(line.id(), newBalanceUsd, newDataMb);
-        long transactionId = transactions.insert(line.id(), transactionType, quantity, chargedUsd,
-                dataMbConsumed, TransactionStatus.COMPLETED, null);
+        long transactionId = transactions.insert(
+                line.id(),
+                transactionType,
+                quantity,
+                chargedUsd,
+                dataMbConsumed,
+                TransactionStatus.COMPLETED,
+                null);
 
-        return new UsageSimulationResult(transactionId, line.msisdn(), transactionType, quantity,
-                chargedUsd, dataMbConsumed, TransactionStatus.COMPLETED, null, newBalanceUsd, newDataMb,
-                Instant.now());
+        Instant now = Instant.now();
+        return new UsageSimulationResult(
+                transactionId,
+                line.msisdn(),
+                transactionType,
+                quantity,
+                chargedUsd,
+                dataMbConsumed,
+                TransactionStatus.COMPLETED,
+                null,
+                newBalanceUsd,
+                newDataMb,
+                now);
     }
 
     private UsageSimulationResult rejected(PhoneLine line,
                                            TransactionType transactionType,
                                            BigDecimal quantity,
-                                           LineBalance balance) {
+                                           BigDecimal currentBalanceUsd,
+                                           long currentDataMb) {
         String reason = "INSUFFICIENT_BALANCE";
-        return new UsageSimulationResult(0L, line.msisdn(), transactionType, quantity,
-                BigDecimal.ZERO, BigDecimal.ZERO, TransactionStatus.REJECTED, reason,
-                balance.balanceUsd(), balance.dataMb(), Timestamps.parse(Timestamps.now()));
+        BigDecimal zeroUsd = BigDecimal.ZERO.setScale(MONEY_SCALE, RoundingMode.HALF_UP);
+        long transactionId = transactions.insert(
+                line.id(),
+                transactionType,
+                quantity,
+                zeroUsd,
+                BigDecimal.ZERO,
+                TransactionStatus.REJECTED,
+                reason);
+
+        return new UsageSimulationResult(
+                transactionId,
+                line.msisdn(),
+                transactionType,
+                quantity,
+                zeroUsd,
+                BigDecimal.ZERO,
+                TransactionStatus.REJECTED,
+                reason,
+                currentBalanceUsd,
+                currentDataMb,
+                Timestamps.parse(Timestamps.now()));
+    }
+
+    private BigDecimal normalizeMoney(BigDecimal value) {
+        if (value == null) {
+            return BigDecimal.ZERO.setScale(MONEY_SCALE, RoundingMode.HALF_UP);
+        }
+        return value.setScale(MONEY_SCALE, RoundingMode.HALF_UP);
     }
 }

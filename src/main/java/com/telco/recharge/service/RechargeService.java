@@ -9,8 +9,10 @@ import com.telco.recharge.repository.PhoneLineRepository;
 import com.telco.recharge.repository.RechargeOperationRepository;
 import com.telco.recharge.support.Timestamps;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 
 /**
  * Applies balance and data recharges to a phone line.
@@ -21,6 +23,9 @@ import java.math.BigDecimal;
  */
 @Service
 public class RechargeService {
+
+    private static final int MONEY_SCALE = 2;
+    private static final BigDecimal MB_PER_GB = BigDecimal.valueOf(1024L);
 
     private final PhoneLineRepository lines;
     private final LineBalanceRepository balances;
@@ -34,29 +39,38 @@ public class RechargeService {
         this.operations = operations;
     }
 
+    @Transactional
     public RechargeResult recharge(String msisdn, RechargeType rechargeType, BigDecimal amountInput) {
+        if (amountInput == null || amountInput.compareTo(BigDecimal.ZERO) <= 0) {
+            throw new IllegalArgumentException("amountInput must be greater than 0");
+        }
+
         PhoneLine line = lines.findByMsisdn(msisdn)
                 .orElseThrow(() -> new LineNotFoundException(msisdn));
         LineBalance balance = balances.findByPhoneLineId(line.id())
                 .orElseThrow(() -> new BalanceNotFoundException(msisdn));
 
+        BigDecimal normalizedInput = amountInput.stripTrailingZeros();
         BigDecimal convertedUsd = null;
         BigDecimal convertedMb = null;
-        BigDecimal newBalanceUsd = balance.balanceUsd();
+        BigDecimal currentBalanceUsd = normalizeMoney(balance.balanceUsd());
+        BigDecimal newBalanceUsd = currentBalanceUsd;
         long newDataMb = balance.dataMb();
 
         switch (rechargeType) {
             case BALANCE_USD -> {
-                convertedUsd = amountInput;
-                newBalanceUsd = balance.balanceUsd().add(amountInput);
+                convertedUsd = normalizeMoney(normalizedInput);
+                newBalanceUsd = normalizeMoney(currentBalanceUsd.add(convertedUsd));
             }
             case DATA_MB -> {
-                convertedMb = amountInput;
-                newDataMb = balance.dataMb() + amountInput.longValue();
+                convertedMb = normalizedInput;
+                long addedMb = normalizedInput.setScale(0, RoundingMode.HALF_UP).longValueExact();
+                newDataMb = balance.dataMb() + addedMb;
             }
             case DATA_GB -> {
-                convertedMb = amountInput.multiply(BigDecimal.valueOf(1000));
-                newDataMb = balance.dataMb() + convertedMb.longValue();
+                convertedMb = normalizedInput.multiply(MB_PER_GB).stripTrailingZeros();
+                long addedMb = convertedMb.setScale(0, RoundingMode.HALF_UP).longValueExact();
+                newDataMb = balance.dataMb() + addedMb;
             }
         }
 
@@ -74,5 +88,12 @@ public class RechargeService {
                 newBalanceUsd,
                 newDataMb,
                 Timestamps.parse(Timestamps.now()));
+    }
+
+    private BigDecimal normalizeMoney(BigDecimal value) {
+        if (value == null) {
+            return BigDecimal.ZERO.setScale(MONEY_SCALE, RoundingMode.HALF_UP);
+        }
+        return value.setScale(MONEY_SCALE, RoundingMode.HALF_UP);
     }
 }
