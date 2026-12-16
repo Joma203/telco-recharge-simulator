@@ -139,3 +139,17 @@ src/main/resources/db
 - Una nota corta: qué encontraste, cómo reproduciste cada defecto y qué cambiaste.
 
 No reescribas el proyecto desde cero: trabajá sobre lo que hay, manteniendo el contrato de la API.
+
+
+# Nota Técnica — Diagnóstico, Correcciones y Herramientas de IA
+
+## Qué se encontró y cómo se corrigió
+
+- **Lógica de negocio y precisión monetaria:** La conversión de datos aplicaba factor `1000` en lugar de `1024` (`1 GB = 1024 MB`), y los cálculos/montos requerían consistencia en `BigDecimal` con escala `2` y redondeo `HALF_UP`. Se corrigió la conversión binaria a `1024 MB/GB` y se estandarizó el uso de `BigDecimal` (`HALF_UP`, escala `2`) en el cálculo y acreditación.
+- **Consultas SQLite y tarifario:** `PhoneLineRepository` usaba `INNER JOIN` con `line_balances` y ocultaba líneas sin saldo inicial (como `50370005555`), mientras que `RateTariffRepository` no filtraba por tarifa activa (`active = 1`). Se cambió a `LEFT JOIN` para conservar todas las líneas y se filtró por tarifas activas.
+- **Transacciones, rechazos y concurrencia en SQLite:** Las operaciones críticas requerían atomicidad (`@Transactional`), registro persistente de transacciones `REJECTED` sin modificar saldos, y configuración de SQLite en `SqliteDataSourceConfig` (`WAL`, `busy_timeout = 5000`, `synchronous = NORMAL`, `foreign_keys = ON`) para mitigar bloqueos (`[SQLITE_BUSY]`) en escrituras concurrentes.
+- **Validaciones, manejo de nulos y Docker:** Se contempló `balance == null` en `CustomerResponse`, se validaron cantidades positivas y se normalizaron finales de línea `CRLF` a `LF` más permisos (`chmod +x`) en `mvnw` dentro del `Dockerfile` para que `docker compose up --build` funcione desde Windows.
+
+## Herramientas de IA utilizadas
+
+- **Asistente de IA (Gemini):** Utilizado para diagnosticar fallos a partir de logs de `./mvnw test` y Docker, identificar causas raíz (escala/notación científica de `BigDecimal`, `connectionInitSql` en `HikariConfig`, bloqueo de archivos en `@TempDir` en Windows y finales de línea `CRLF` en `mvnw`), ajustar pruebas y estructurar esta nota.
