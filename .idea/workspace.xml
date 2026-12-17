@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="9e54e0f5-e2b9-446c-bae4-08efa981ab33" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.dockerignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.mvn/wrapper/maven-wrapper.properties" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Dockerfile" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/README_ES.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docker-compose.yml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/hs_err_pid13712.log" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/mvnw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/mvnw.cmd" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/TelcoRechargeSimulatorApplication.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/config/SqliteDataSourceConfig.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/config/TelcoDatabaseProperties.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/domain/Customer.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/domain/CustomerProfile.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/domain/CustomerStatus.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/domain/LineBalance.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/domain/LineStatus.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/domain/PhoneLine.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/domain/RateTariff.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/domain/RechargeResult.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/domain/RechargeType.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/domain/TransactionStatus.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/domain/TransactionType.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/domain/UsageSimulationResult.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/repository/CustomerRepository.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/repository/LineBalanceRepository.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/repository/PhoneLineRepository.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/repository/RateTariffRepository.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/repository/RechargeOperationRepository.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/repository/UsageTransactionRepository.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/service/BalanceNotFoundException.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/service/ChargeCalculator.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/service/CustomerNotFoundException.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/service/CustomerService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/service/LineNotFoundException.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/service/OperationNotAllowedException.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/service/RechargeService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/service/UsageSimulationService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/support/Timestamps.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/web/CustomerController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/web/LineController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/web/RateTariffController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/web/dto/CustomerResponse.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/web/dto/RateTariffResponse.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/web/dto/RechargeRequest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/web/dto/RechargeResponse.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/web/dto/SimulateTransactionRequest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/web/dto/SimulationResponse.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/web/error/ApiError.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/web/error/GlobalExceptionHandler.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/application.yml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/db/data.sql" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/db/schema.sql" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/com/telco/recharge/AbstractApiIntegrationTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/com/telco/recharge/AbstractApiTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/com/telco/recharge/AccountStateAndInitialBalanceTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/com/telco/recharge/TelcoRechargeIntegrationTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/com/telco/recharge/web/ChargeCalculatorTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/com/telco/recharge/web/CustomerApiTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/com/telco/recharge/web/RateTariffApiTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/com/telco/recharge/web/RechargeApiTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/com/telco/recharge/web/SqliteQueriesAndTariffTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/com/telco/recharge/web/TransactionsAndConcurrencyTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/com/telco/recharge/web/UsageSimulationApiTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/com/telco/recharge/web/ValidationAndNullHandlingTest.java" beforeDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Exception" />
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="MavenImportPreferences">
+    <option name="generalSettings">
+      <MavenGeneralSettings>
+        <option name="mavenHomeTypeForPersistence" value="WRAPPER" />
+      </MavenGeneralSettings>
+    </option>
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.604711001435821" />
+      <entry key="MS500" value="3.006949730476385" />
+      <entry key="S2" value="5.68123959934354" />
+      <entry key="S5" value="7.329115428953123" />
+      <entry key="S10" value="8.0916300777027" />
+      <entry key="S30" value="8.679177016003116" />
+      <entry key="S60" value="8.837209051406289" />
+      <entry key="M2" value="8.917999808693365" />
+      <entry key="M5" value="8.96705351045775" />
+      <entry key="M10" value="8.983502245479196" />
+      <entry key="M15" value="8.988996042376243" />
+      <entry key="M30" value="8.994495291880575" />
+      <entry key="H1" value="8.99724696323764" />
+      <entry key="H2" value="8.998623310896164" />
+      <entry key="H4" value="8.999311612761543" />
+      <entry key="D1" value="8.999885262864407" />
+      <entry key="W1" value="8.999983608835418" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="5.2399626931429244E-180" />
+      <entry key="S10" value="4.3867666547513295E-90" />
+      <entry key="S30" value="4.599342354877673E-30" />
+      <entry key="S60" value="4.88039622877278E-15" />
+      <entry key="M2" value="1.689615846007112E-7" />
+      <entry key="M5" value="0.006060402764661924" />
+      <entry key="M10" value="0.2044031746023786" />
+      <entry key="M15" value="0.6625726944110892" />
+      <entry key="M30" value="2.1515760366226675" />
+      <entry key="H1" value="3.879921139792846" />
+      <entry key="H2" value="5.212874738491534" />
+      <entry key="H4" value="6.081113766088632" />
+      <entry key="D1" value="7.418320520570442" />
+      <entry key="W1" value="7.9024806146843325" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="1.3379910845910055" />
+      <entry key="MS500" value="2.7180824437674542" />
+      <entry key="S2" value="5.571236544564202" />
+      <entry key="S5" value="7.279807561855539" />
+      <entry key="S10" value="8.06588995776153" />
+      <entry key="S30" value="8.670330776791516" />
+      <entry key="S60" value="8.832750911952653" />
+      <entry key="M2" value="8.915762009463556" />
+      <entry key="M5" value="8.972154192453948" />
+      <entry key="M10" value="9.186437417967925" />
+      <entry key="M15" value="9.649094495239963" />
+      <entry key="M30" value="11.142437339087373" />
+      <entry key="H1" value="12.873973729330274" />
+      <entry key="H2" value="14.209371627365678" />
+      <entry key="H4" value="15.079179565075421" />
+      <entry key="D1" value="16.41792886176747" />
+      <entry key="W1" value="16.902420149684175" />
+    </decayedShown>
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="ProjectErrors" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 4,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3NYqGhKGLWSYr6jwKwUzztMxKSa" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;develop&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/josem/OneDrive/Escritorio/Prueba_Tecnica/telco-recharge-simulator&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
+      <recent name="com.telco.recharge" />
+    </key>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-20b81b3600b3-intellij.indexing.shared.core-IU-263.8311.190" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="9e54e0f5-e2b9-446c-bae4-08efa981ab33" name="Changes" comment="" />
+      <created>1797434255291</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1797434255291</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>
