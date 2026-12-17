@@ -1,5 +1,3 @@
----
-
 ## Cómo ejecutar el proyecto
 
 ### 1. Levantar todo con Docker Compose (recomendado)
