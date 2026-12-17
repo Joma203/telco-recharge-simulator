@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import {
   createRecharge,
   getRechargeHistory,
+  getTariffs,
   getUsageHistory,
   searchCustomer,
   simulateUsage,
@@ -13,6 +14,7 @@ import { RechargeForm } from "./components/RechargeForm";
 import { UsageSimulationForm } from "./components/UsageSimulationForm";
 import type {
   CustomerResponse,
+  RateTariff,
   RechargeRecord,
   RechargeType,
   SearchMode,
@@ -22,7 +24,19 @@ import type {
 
 const INITIAL_MSISDN = "50370001111";
 
+type TariffItem = RateTariff & {
+  costUsd?: number | string;
+  unitLabel?: string;
+};
+
+function formatCostUsd(costUsd?: number | string): string {
+  if (costUsd === undefined || costUsd === null) return "";
+  const numeric = typeof costUsd === "number" ? costUsd : Number(costUsd);
+  return Number.isFinite(numeric) ? `$${numeric.toFixed(2)}` : `$${String(costUsd)}`;
+}
+
 export function App() {
+  const [tariffs, setTariffs] = useState<TariffItem[]>([]);
   const [customer, setCustomer] = useState<CustomerResponse | null>(null);
   const [selectedMsisdn, setSelectedMsisdn] = useState<string | null>(null);
   const [recharges, setRecharges] = useState<RechargeRecord[]>([]);
@@ -82,6 +96,16 @@ export function App() {
 
   useEffect(() => {
     let cancelled = false;
+
+    getTariffs()
+      .then((list) => {
+        if (!cancelled) {
+          setTariffs((list as TariffItem[]).filter((t) => t.active !== false));
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setTariffs([]);
+      });
 
     (async () => {
       setSearching(true);
@@ -187,8 +211,27 @@ export function App() {
         <div className="container topbar-flex">
           <div>
             <h1>Telco Recharge Simulator</h1>
-            <p className="subtitle">Consola prepago </p>
+            <p className="subtitle">Consola prepago</p>
           </div>
+
+          {tariffs.length > 0 && (
+            <div className="topbar-tariffs" aria-label="Tarifas activas">
+              {tariffs.map((tariff, index) => {
+                const price = formatCostUsd(tariff.costUsd);
+                const unit = tariff.unitLabel?.trim();
+                return (
+                  <span
+                    key={tariff.id ?? `${tariff.transactionType}-${index}`}
+                    className="tariff-badge"
+                  >
+                    <strong>{tariff.transactionType}</strong>
+                    {price ? `: ${price}` : ""}
+                    {unit ? ` / ${unit}` : ""}
+                  </span>
+                );
+              })}
+            </div>
+          )}
         </div>
       </header>
 
