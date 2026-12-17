@@ -2,7 +2,6 @@ import { useCallback, useEffect, useState } from "react";
 import {
   createRecharge,
   getRechargeHistory,
-  getTariffs,
   getUsageHistory,
   searchCustomer,
   simulateUsage,
@@ -14,7 +13,6 @@ import { RechargeForm } from "./components/RechargeForm";
 import { UsageSimulationForm } from "./components/UsageSimulationForm";
 import type {
   CustomerResponse,
-  RateTariff,
   RechargeRecord,
   RechargeType,
   SearchMode,
@@ -25,7 +23,6 @@ import type {
 const INITIAL_MSISDN = "50370001111";
 
 export function App() {
-  const [tariffs, setTariffs] = useState<RateTariff[]>([]);
   const [customer, setCustomer] = useState<CustomerResponse | null>(null);
   const [selectedMsisdn, setSelectedMsisdn] = useState<string | null>(null);
   const [recharges, setRecharges] = useState<RechargeRecord[]>([]);
@@ -85,16 +82,6 @@ export function App() {
 
   useEffect(() => {
     let cancelled = false;
-
-    getTariffs()
-      .then((list) => {
-        if (!cancelled) {
-          setTariffs(list.filter((t) => t.active !== false));
-        }
-      })
-      .catch(() => {
-        if (!cancelled) setTariffs([]);
-      });
 
     (async () => {
       setSearching(true);
@@ -200,7 +187,7 @@ export function App() {
         <div className="container topbar-flex">
           <div>
             <h1>Telco Recharge Simulator</h1>
-            <p className="subtitle">Consola prepago sobre API REST (Spring Boot)</p>
+            <p className="subtitle">Consola prepago </p>
           </div>
         </div>
       </header>

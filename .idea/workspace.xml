@@ -5,73 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="9e54e0f5-e2b9-446c-bae4-08efa981ab33" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.dockerignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.mvn/wrapper/maven-wrapper.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Dockerfile" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/README_ES.md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/docker-compose.yml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/hs_err_pid13712.log" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/mvnw" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/mvnw.cmd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/TelcoRechargeSimulatorApplication.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/config/SqliteDataSourceConfig.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/config/TelcoDatabaseProperties.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/domain/Customer.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/domain/CustomerProfile.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/domain/CustomerStatus.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/domain/LineBalance.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/domain/LineStatus.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/domain/PhoneLine.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/domain/RateTariff.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/domain/RechargeResult.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/domain/RechargeType.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/domain/TransactionStatus.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/domain/TransactionType.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/domain/UsageSimulationResult.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/repository/CustomerRepository.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/repository/LineBalanceRepository.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/repository/PhoneLineRepository.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/repository/RateTariffRepository.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/repository/RechargeOperationRepository.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/repository/UsageTransactionRepository.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/service/BalanceNotFoundException.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/service/ChargeCalculator.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/service/CustomerNotFoundException.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/service/CustomerService.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/service/LineNotFoundException.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/service/OperationNotAllowedException.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/service/RechargeService.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/service/UsageSimulationService.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/support/Timestamps.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/web/CustomerController.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/web/LineController.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/web/RateTariffController.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/web/dto/CustomerResponse.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/web/dto/RateTariffResponse.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/web/dto/RechargeRequest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/web/dto/RechargeResponse.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/web/dto/SimulateTransactionRequest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/web/dto/SimulationResponse.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/web/error/ApiError.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/telco/recharge/web/error/GlobalExceptionHandler.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/application.yml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/db/data.sql" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/db/schema.sql" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/com/telco/recharge/AbstractApiIntegrationTest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/com/telco/recharge/AbstractApiTest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/com/telco/recharge/AccountStateAndInitialBalanceTest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/com/telco/recharge/TelcoRechargeIntegrationTest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/com/telco/recharge/web/ChargeCalculatorTest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/com/telco/recharge/web/CustomerApiTest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/com/telco/recharge/web/RateTariffApiTest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/com/telco/recharge/web/RechargeApiTest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/com/telco/recharge/web/SqliteQueriesAndTariffTest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/com/telco/recharge/web/TransactionsAndConcurrencyTest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/com/telco/recharge/web/UsageSimulationApiTest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/com/telco/recharge/web/ValidationAndNullHandlingTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/App.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/App.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/components/CustomerSearch.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/CustomerSearch.tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

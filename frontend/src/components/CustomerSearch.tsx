@@ -7,11 +7,6 @@ interface CustomerSearchProps {
   loading: boolean;
 }
 
-const SEED_SHORTCUTS: Array<{ label: string; mode: SearchMode; value: string }> = [
-  { label: "50370001111 (Ana)", mode: "msisdn", value: "50370001111" },
-  { label: "06123456-3 (Carlos)", mode: "documentNumber", value: "06123456-3" },
-  { label: "50370005555 (Sin saldo)", mode: "msisdn", value: "50370005555" },
-];
 
 export function CustomerSearch({ onSearch, loading }: CustomerSearchProps) {
   const [mode, setMode] = useState<SearchMode>("msisdn");
@@ -21,15 +16,6 @@ export function CustomerSearch({ onSearch, loading }: CustomerSearchProps) {
     event.preventDefault();
     if (!value.trim()) return;
     await onSearch(mode, value);
-  }
-
-  async function handleQuickSelect(
-    nextMode: SearchMode,
-    nextValue: string
-  ) {
-    setMode(nextMode);
-    setValue(nextValue);
-    await onSearch(nextMode, nextValue);
   }
 
   return (
